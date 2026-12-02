@@ -9,19 +9,20 @@
 body.landing-open { overflow: hidden; }
 
 .landing-inner {
-  min-height: 100%; max-width: 1200px; margin: 0 auto;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  min-height: 100vh; box-sizing: border-box; max-width: 1200px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
   padding: 44px 64px 36px;
 }
 .landing-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px; color: rgba(255,255,255,.8); }
 
-.landing-main { max-width: 760px; }
+.landing-main { max-width: 760px; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 80px; }
 .landing-eyebrow {
   display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.6px;
   padding-left: 12px; border-left: 3px solid #fff;
 }
+.landing-note { margin: 6px 0 0 15px; font-size: 12px; color: rgba(255,255,255,.8); }
 .landing h1 { margin: 18px 0 18px; font-size: 64px; line-height: 1.04; letter-spacing: -1.5px; font-weight: 700; }
-.landing-lead { margin: 0 0 36px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 560px; }
+.landing-lead { margin: 0 0 40px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 560px; }
 
 .landing-features {
   list-style: none; margin: 0 0 40px; padding: 0;
@@ -49,12 +50,11 @@ body.landing-open { overflow: hidden; }
 .landing-enter:focus-visible, .landing-guide:focus-visible { outline: 3px solid rgba(255,255,255,.55); outline-offset: 3px; }
 
 .landing-foot {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: flex-end; gap: 16px; flex-wrap: wrap;
   font-size: 12px; color: rgba(255,255,255,.8);
   border-top: 1px solid rgba(255,255,255,.35); padding-top: 14px;
 }
 .landing-foot p { margin: 0; }
-.landing-foot p:first-child { letter-spacing: 1.4px; }
 
 /* ---------- Sidebar brand (click to return to start screen) ---------- */
 .brand-home { background: transparent; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -63,7 +63,7 @@ body.landing-open { overflow: hidden; }
 
 @media (max-width: 900px) {
   .landing-inner { padding: 28px 22px; }
-  .landing h1 { font-size: 40px; }
+.landing h1 { font-size: 40px; }
   .landing-lead { font-size: 16px; }
   .landing-features li { flex-basis: 45%; padding-bottom: 6px; }
 }
