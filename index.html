@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cable Tray Section Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <!-- ===== Landing / welcome screen ===== -->
+  <section class="landing" id="landing" role="dialog" aria-modal="true" aria-labelledby="landing-title">
+    <div class="landing-inner">
+      <header class="landing-head">
+        <span class="landing-tag">Electrical Engineering · Design Tool</span>
+      </header>
+
+      <div class="landing-main">
+        <span class="landing-eyebrow">Preliminary design aid</span>
+        <h1 id="landing-title">Cable Tray<br>Section Calculator</h1>
+        <p class="landing-lead">Size cable trays, check fill and edge clearance, and assess cable group derating from a single cable schedule.</p>
+
+        <ul class="landing-features">
+          <li><span>01</span>Cable schedule</li>
+          <li><span>02</span>Tray section</li>
+          <li><span>03</span>Group derating</li>
+          <li><span>04</span>Report</li>
+        </ul>
+
+        <div class="landing-actions">
+          <button type="button" class="landing-enter" id="landing-enter">
+            Enter application
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="landing-guide" id="landing-guide">User guide</button>
+        </div>
+      </div>
+
+      <footer class="landing-foot">
+        <p>IEC · BS · AS/NZS · NEC</p>
+        <p>Results must be verified by a qualified engineer before use. Created by <strong>Anderson Halomoan</strong>.</p>
+      </footer>
+    </div>
+  </section>
+  <div class="app">
+    <aside class="sidebar">
+      <button type="button" class="brand brand-home" id="brand-home" title="Back to start screen">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>Cable Tray</strong><small>Section Calculator</small></span>
+      </button>
+      <nav class="tabs" id="tabs">
+        <span class="nav-label">Workflow</span>
+        <button data-action="tab" data-tab="config">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          1. Cable Schedule/list
+        </button>
+        <button data-action="tab" data-tab="tray">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7v10h18V7"/><circle cx="8" cy="13.5" r="2.5"/><circle cx="14" cy="13.5" r="2.5"/></svg>
+          2. Cable Tray Section
+        </button>
+        <span class="nav-label">Assessment</span>
+        <button data-action="tab" data-tab="derating">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v11"/><circle cx="12" cy="17.5" r="3.5"/><path d="M16 6h3M16 10h3"/></svg>
+          1. Cable Group Derating
+        </button>
+        <span class="nav-label">Data</span>
+        <button data-action="tab" data-tab="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+          1. Cable Data Sheet Library
+        </button>
+        <span class="nav-label">Output</span>
+        <button data-action="tab" data-tab="report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+          1. Export full report
+        </button>
+        <span class="nav-label">How to</span>
+        <button data-action="tab" data-tab="guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+          2. User Guide
+        </button>
+      </nav>
+      <div class="sidebar-foot">IEC · BS · AS/NZS · NEC</div>
+    </aside>
+    <div class="content">
+      <header class="topbar" id="topbar"></header>
+      <main id="view"></main>
+      <footer class="footer">
+        Disclaimer: preliminary design aid only. Results depend on the selected standards and manufacturer data and must be verified by a qualified engineer before use.
+        Created by <strong>Anderson Halomoan</strong>.
+      </footer>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="cable-library.js"></script>
+  <script src="user-guide.js"></script>
+  <script src="excel-bank.js"></script>
+  <script src="app.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
