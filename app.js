@@ -1567,7 +1567,7 @@ function trayResult(r) {
   return `<div class="kpis">
         ${kpi('Selected cable tray (W × H)', sizeText, `${r.manual ? 'manual' : 'auto'} · ${optLabel(ARRANGEMENTS, ins.arrangement)} · ${r.single ? 'single layer' : 'multi-layer'}`, true)}
         ${kpi('Width check', r.verdict ? pill(r.verdict.status, r.verdict.label) : '—', r.verdict ? esc(r.verdict.text) : '')}
-        ${kpi('Required width incl. spare', `${fmt(r.required, 0)} mm`, `governed by ${r.governing.toLowerCase()}`)}
+        ${kpi('Required width incl. spare & edge clearance', `${fmt(r.required, 0)} mm`, `governed by ${r.governing.toLowerCase()}`)}
         ${r.single ? kpi('Single-layer cable width', `${fmt(r.layerWidth, 0)} mm`, `× ${fmt(1 + r.spare / 100)} spare${r.edges ? ` + 2 × ${fmt(r.edge, 0)} edge` : ''} = ${fmt(r.widthBySingleLayer, 0)} mm`) : ''}
         ${kpi('Width by fill ratio', `${fmt(r.widthByFill, 0)} mm`, `at ${fmt(r.fill, 0)}% fill incl. spare${r.edges ? ` + 2 × ${fmt(r.edge, 0)} edge` : ''}`)}
         ${kpi('Fill ratio at selected width', `${fmt(r.fillPct, 1)}% ${fillStatus}`, `limit ${fmt(r.fill, 0)}%${r.edges ? ' · on usable width' : ''}`)}
