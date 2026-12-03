@@ -376,3 +376,46 @@ function saveMasterHandle(h) {
   MASTER_HANDLE = h;
   return idb('readwrite', s => s.put(h, 'masterHandle')).catch(() => {});
 }
+
+// ---------- app data from the repository (Cable-Data-Bank.xlsx next to index.html) ----------
+// The workbook in the repository is the single source of cable data for every user.
+// On each start the app fetches it; when the file has changed it is parsed, stored and the page reloads once.
+// A workbook a user linked personally ("Link / import Excel") takes priority and is never overwritten.
+// Offline or when the file cannot be read, the last stored data (or the built-in library) stays in use.
+const REPO_BANK_FILE = 'Cable-Data-Bank.xlsx';
+
+function bankSignature(buf) {
+  // FNV-1a over the file bytes — only used to detect a changed workbook.
+  const u8 = new Uint8Array(buf);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+  return `${u8.length}-${h.toString(16)}`;
+}
+
+async function syncRepoBank() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(MASTER_KEY)); } catch { /* ignore */ }
+  if (stored?.meta && stored.meta.origin !== 'repo') return; // personal workbook linked by the user
+  let buf;
+  try {
+    const res = await fetch(REPO_BANK_FILE, { cache: 'no-cache' });
+    if (!res.ok) return;
+    buf = await res.arrayBuffer();
+  } catch {
+    return; // offline
+  }
+  const sig = bankSignature(buf);
+  if (stored?.meta?.sig === sig) return; // already up to date
+  try {
+    const { master, errors } = parseMaster(await readXlsx(buf), REPO_BANK_FILE);
+    Object.assign(master.meta, { origin: 'repo', sig, file: `${REPO_BANK_FILE} (app data)`, warnings: errors.length });
+    localStorage.setItem(MASTER_KEY, JSON.stringify(master));
+    location.reload();
+  } catch (err) {
+    console.warn(`${REPO_BANK_FILE} could not be loaded — previous cable data kept.`, err);
+  }
+}
+
+if (document.readyState === 'complete') syncRepoBank();
+else window.addEventListener('load', () => { syncRepoBank(); });
