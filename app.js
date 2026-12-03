@@ -589,7 +589,7 @@ function computeTray() {
     const d = num(c.od);
     const runs = int(c.runs);
     if (!(d > 0) || runs < 1) {
-      warnings.push(`${label(c, idx)}: OD and runs are required — excluded from tray sizing.`);
+      warnings.push(`${label(c, idx)}: OD and no. of set are required — excluded from tray sizing.`);
       return;
     }
     const n = perSet(c);
@@ -747,6 +747,7 @@ function renderConfig() {
       <td>${itemCell}</td>
       <td>${select(`${k}.type`, c.type, CABLE_TYPES, locked)}</td>
       <td>${c.type === 'single' ? select(`${k}.formation`, c.formation, FORMATIONS) : '<span class="muted">—</span>'}</td>
+      <td>${input(`${k}.runs`, c.runs, { mode: 'numeric', cls: int(c.runs) >= 1 ? '' : 'invalid' })}</td>
       <td>${select(`${k}.cores`, c.cores, coreOptions(c).map(n => [n, n]), locked && c.type !== 'single')}</td>
       <td>${select(`${k}.size`, c.size, (DATA.sizes.includes(Number(c.size)) ? DATA.sizes : [...DATA.sizes, Number(c.size)].sort((a, b) => a - b)).map(s => [s, s]), locked)}</td>
       <td>${select(`${k}.conductor`, c.conductor, CONDUCTORS, locked)}</td>
@@ -757,8 +758,7 @@ function renderConfig() {
         ${select(`${k}.earth.size`, c.earth.size, DATA.sizes.filter(s => s <= 300).map(s => [s, `${s} mm²`]))}
         ${input(`${k}.earth.od`, c.earth.od, { cls: num(c.earth.od) > 0 ? '' : 'invalid', placeholder: 'OD mm', title: 'Earth cable OD (mm)' })}
         ${input(`${k}.earth.weight`, c.earth.weight, { placeholder: 'kg/m', title: 'Earth cable weight (kg/m)' })}
-        ${input(`${k}.earth.qty`, c.earth.qty, { mode: 'numeric', cls: `w-qty${int(c.earth.qty) >= 1 ? '' : ' invalid'}`, title: 'Earth cables per run' })}` : ''}</div></td>
-      <td>${input(`${k}.runs`, c.runs, { mode: 'numeric', cls: int(c.runs) >= 1 ? '' : 'invalid' })}</td>
+        ${input(`${k}.earth.qty`, c.earth.qty, { mode: 'numeric', cls: `w-qty${int(c.earth.qty) >= 1 ? '' : ' invalid'}`, title: 'Earth cables per set' })}` : ''}</div></td>
       <td>${input(`${k}.ib`, c.ib)}</td>
       <td><button class="icon-btn" data-action="delete" data-id="${c.id}" title="Remove cable" aria-label="Remove cable">×</button></td>
     </tr>`;
@@ -776,8 +776,8 @@ function renderConfig() {
     </div>
     <div class="table-wrap"><table>
       <thead><tr>
-        <th class="num">#</th><th>Tag</th><th>Datasheet (brand — product)</th><th>Item</th><th>Type</th><th>Formation</th><th>Cores / set</th><th>Size (mm²)</th>
-        <th>Cond.</th><th>Insulation</th><th>OD (mm)</th><th>Weight (kg/m)</th><th>Earth (size · OD · kg/m · qty/run)</th><th>Runs</th><th>Ib (A)</th><th></th>
+        <th class="num">#</th><th>Tag</th><th>Datasheet (brand — product)</th><th>Item</th><th>Type</th><th>Formation</th><th>No. of set</th><th>Cores / set</th><th>Size (mm²)</th>
+        <th>Cond.</th><th>Insulation</th><th>OD (mm)</th><th>Weight (kg/m)</th><th>Earth (size · OD · kg/m · qty/set)</th><th>Ib (A)</th><th></th>
       </tr></thead>
       <tbody>${rows || '<tr><td colspan="16" class="empty">No cables. Click “+ Add cable”.</td></tr>'}</tbody>
     </table></div>
@@ -789,7 +789,7 @@ function renderConfig() {
     </div>
     <p class="hint">
       <b>Cores / set</b>: conductors in a multicore cable, or number of single-core cables per circuit (e.g. 3 phases + N = 4).
-      <b>Runs</b>: parallel cables/sets per circuit. <b>Ib</b>: total design current of the circuit. <b>Weight</b>: per cable.
+      <b>No. of set</b>: parallel cables/sets per circuit. <b>Ib</b>: total design current of the circuit. <b>Weight</b>: per cable.
       <b>Earth</b>: choose “Separate cable” when the protective earth runs as its own cable (size may differ from the phase conductors); it is included in tray width, fill and weight but not in derating. OD/weight auto-fill from the same brand where available.
       Select a <b>datasheet</b> to fill OD, weight, insulation and (in Derating) Iz0 from the manufacturer — browse them in the <b>Cable Data Sheet Library</b> tab. “Generic” uses indicative ODs (0.6/1 kV Cu XLPE, single-core and 4-core) — replace with manufacturer data.
     </p>
@@ -1284,14 +1284,14 @@ function renderDerating() {
       </div>
       <div class="table-wrap"><table>
         <thead><tr>
-          <th>Tag</th><th>Cable</th><th class="num">Runs</th><th class="num">Ib (A)</th>${auto ? '<th>Iz0 basis</th>' : ''}
+          <th>Tag</th><th>Cable</th><th class="num">No. of set</th><th class="num">Ib (A)</th>${auto ? '<th>Iz0 basis</th>' : ''}
           <th>Iz0 (A)</th><th class="num">Ca</th><th>Cg</th><th class="num">Cx</th>
-          <th class="num">k total</th><th class="num">Iz / run (A)</th><th class="num">Iz total (A)</th><th class="num">Ib / Iz</th><th>Status</th>
+          <th class="num">k total</th><th class="num">Iz / set (A)</th><th class="num">Iz total (A)</th><th class="num">Ib / Iz</th><th>Status</th>
         </tr></thead>
         <tbody>${rows || '<tr><td colspan="14" class="empty">No cables — add them in Cable Schedule/list.</td></tr>'}</tbody>
       </table></div>
       <p class="hint">
-        Iz = Iz0 × Ca × Cg × Cx; Iz total = Iz × runs; check Iz total ≥ Ib. Hover Ca / Cg to see their source.
+        Iz = Iz0 × Ca × Cg × Cx; Iz total = Iz × no. of set; check Iz total ≥ Ib. Hover Ca / Cg to see their source.
         ${auto ? `${res.brandMode ? 'Datasheet mode: Iz0 from the selected rating column of each brand product.' : `Auto per ${esc(res.spec.name)}: ${res.spec.iz0 === 'methodE' ? `Iz0 = Cu multicore, ${esc(res.spec.refs.iz0)}.` : `Iz0 — ${esc(res.spec.refs.iz0)}.`}`}
         Leave Iz0 / Cg blank to use the calculated value; type a value to override (overrides are stored per standard / datasheet mode).` : ''}
       </p>
@@ -1483,12 +1483,12 @@ function scheduleTable(r) {
   return `<h3>Circuit reference</h3>
     <div class="table-wrap"><table>
       <thead><tr>
-        <th>Circuit ref.</th><th>Cable</th><th class="num">Runs</th><th class="num">Cables</th>
-        <th class="num">OD (mm)</th><th>Earth / run</th><th class="num">Ib (A)</th><th class="num">Iz total (A)</th><th>Derating</th>
+        <th>Circuit ref.</th><th>Cable</th><th class="num">No. of set</th><th class="num">Cables</th>
+        <th class="num">OD (mm)</th><th>Earth / set</th><th class="num">Ib (A)</th><th class="num">Iz total (A)</th><th>Derating</th>
       </tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <p class="hint">Derating: ${der.auto ? `auto per ${esc(der.spec.name)}` : 'manual factors'}. “#n” in the drawing denotes parallel run n of a circuit. Hover a cable for details.</p>`;
+    <p class="hint">Derating: ${der.auto ? `auto per ${esc(der.spec.name)}` : 'manual factors'}. “#n” in the drawing denotes parallel set n of a circuit. Hover a cable for details.</p>`;
 }
 
 function drawingCard(r) {
@@ -1540,7 +1540,7 @@ function renderTray() {
   </section>`;
 
   if (!r.groups.length) {
-    return `${inputs}<section class="card"><p class="empty">No valid cables — enter OD and runs in Cable Schedule/list.</p>${notesList(r.warnings)}</section>`;
+    return `${inputs}<section class="card"><p class="empty">No valid cables — enter OD and no. of set in Cable Schedule/list.</p>${notesList(r.warnings)}</section>`;
   }
 
   return `${inputs}
@@ -1635,7 +1635,7 @@ function reportConfig(n) {
   return `<section class="card">
     <h2>${n}Cable Schedule/list</h2>
     <div class="table-wrap"><table>
-      <thead><tr><th class="num">#</th><th>Tag</th><th>Datasheet</th><th>Cable</th><th class="num">OD (mm)</th><th class="num">Weight (kg/m)</th><th>Earth / run</th><th class="num">Runs</th><th class="num">Ib (A)</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>Tag</th><th>Datasheet</th><th>Cable</th><th class="num">OD (mm)</th><th class="num">Weight (kg/m)</th><th>Earth / set</th><th class="num">No. of set</th><th class="num">Ib (A)</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="9" class="empty">No cables.</td></tr>'}</tbody>
     </table></div>
   </section>`;
@@ -1678,11 +1678,11 @@ function reportDerating(res, n) {
     <h2>${n}Cable Group Derating</h2>
     ${kvList(settings)}
     <div class="table-wrap spaced"><table>
-      <thead><tr><th>Tag</th><th>Cable</th><th class="num">Runs</th><th class="num">Ib (A)</th><th>Iz0 basis</th><th class="num">Iz0 (A)</th><th class="num">Ca</th><th class="num">Cg</th><th class="num">Cx</th><th class="num">k total</th><th class="num">Iz / run (A)</th><th class="num">Iz total (A)</th><th class="num">Ib / Iz</th><th>Status</th></tr></thead>
+      <thead><tr><th>Tag</th><th>Cable</th><th class="num">No. of set</th><th class="num">Ib (A)</th><th>Iz0 basis</th><th class="num">Iz0 (A)</th><th class="num">Ca</th><th class="num">Cg</th><th class="num">Cx</th><th class="num">k total</th><th class="num">Iz / set (A)</th><th class="num">Iz total (A)</th><th class="num">Ib / Iz</th><th>Status</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="14" class="empty">No cables.</td></tr>'}</tbody>
     </table></div>
     ${res.auto ? notesList(deratingNotes(res)) : ''}
-    <p class="hint">Iz = Iz0 × Ca × Cg × Cx; Iz total = Iz × runs; check Iz total ≥ Ib.</p>
+    <p class="hint">Iz = Iz0 × Ca × Cg × Cx; Iz total = Iz × no. of set; check Iz total ≥ Ib.</p>
   </section>`;
 }
 
@@ -1701,7 +1701,7 @@ function reportTray(r, n) {
     ['Tray width selection', t.widthMode === 'manual' ? `Manual — ${t.manualSets ?? 1} × ${t.manualWidth} mm` : 'Auto — smallest adequate'],
   ]);
   const body = !r.groups.length
-    ? `<p class="empty">No valid cables — enter OD and runs in Cable Schedule/list.</p>${notesList(r.warnings)}`
+    ? `<p class="empty">No valid cables — enter OD and no. of set in Cable Schedule/list.</p>${notesList(r.warnings)}`
     : `<h3>Result</h3>${trayResult(r)}
       ${r.pack ? `<div class="drawing keep"><h3>Indicative cross-section (${state.tray.view === '3d' ? '3D view' : '2D section'})</h3>${traySvg(r, state.tray.view)}</div>${scheduleTable(r)}` : ''}`;
   return `<section class="card page-break">
