@@ -68,3 +68,27 @@ body.landing-open { overflow: hidden; }
   .landing-features li { flex-basis: 45%; padding-bottom: 6px; }
 }
 @media print { .landing { display: none !important; } }
+
+/* ---------- PWA install ---------- */
+[data-install][hidden] { display: none !important; }
+.landing-install svg { width: 16px; height: 16px; }
+.sidebar-install {
+  display: flex; align-items: center; gap: 8px; margin: auto 14px 0;
+  background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: 10px 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.sidebar-install svg { width: 16px; height: 16px; }
+.sidebar-install:hover { background: #c4161c; }
+.ios-hint {
+  position: fixed; inset: 0; z-index: 1100; background: rgba(0,0,0,.55);
+  display: flex; align-items: flex-end; justify-content: center; padding: 20px;
+}
+.ios-hint[hidden] { display: none; }
+.ios-hint-box {
+  background: #fff; color: #111; border-radius: 12px; padding: 18px 20px; max-width: 420px; width: 100%;
+  border-top: 4px solid var(--accent); font-size: 14px;
+}
+.ios-hint-box p { margin: 8px 0; line-height: 1.5; }
+.ios-hint-box small { color: #777; }
+@media print { .sidebar-install, .ios-hint { display: none !important; } }
+.sidebar-install:not([hidden]) + .sidebar-foot { margin-top: 12px; }

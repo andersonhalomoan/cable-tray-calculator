@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cable Tray Section Calculator</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#e61e28">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cable Tray">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
 </head>
@@ -27,6 +36,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <button type="button" class="landing-guide" id="landing-guide">User guide</button>
+          <button type="button" class="landing-guide landing-install" data-install hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Install app
+          </button>
         </div>
       </div>
 
@@ -69,6 +82,10 @@
           2. User Guide
         </button>
       </nav>
+      <button type="button" class="sidebar-install" data-install hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Install app
+      </button>
       <div class="sidebar-foot">IEC · BS · AS/NZS · NEC</div>
     </aside>
     <div class="content">
@@ -80,11 +97,19 @@
       </footer>
     </div>
   </div>
+  <div class="ios-hint" id="ios-hint" hidden role="dialog" aria-label="Install on iPhone">
+    <div class="ios-hint-box">
+      <strong>Install on iPhone / iPad</strong>
+      <p>Open this page in Safari, tap <b>Share</b> <span aria-hidden="true">&#x2191;</span>, then choose <b>Add to Home Screen</b>.</p>
+      <small>Tap anywhere to close</small>
+    </div>
+  </div>
   <script src="data.js"></script>
   <script src="cable-library.js"></script>
   <script src="user-guide.js"></script>
   <script src="excel-bank.js"></script>
   <script src="app.js"></script>
   <script src="landing.js"></script>
+  <script src="pwa.js"></script>
 </body>
 </html>
