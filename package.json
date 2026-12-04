@@ -1,0 +1,23 @@
+{
+  "name": "cable-tray-calculator",
+  "version": "1.0.0",
+  "description": "Cable Tray Section Calculator",
+  "main": "electron-main.js",
+  "author": "Anderson Halomoan",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.arup.cabletraycalculator",
+    "productName": "Cable Tray Calculator",
+    "directories": { "output": "dist" },
+    "files": ["**/*", "!dist/**", "!.github/**"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "CableTrayCalculator-${version}-portable.exe" }
+  }
+}
